@@ -43,7 +43,7 @@ const CampaignSubs = () => {
       const baseUrl = 'https://news-letter-middle-app.vercel.app';
       const res = await fetch(`${baseUrl}/api/client`, {
         headers: {
-          'x-clientname': 'BIDDIUS',
+          'x-clientname': 'BIDDIUS_2',
         },
       });
       if (!res.ok) throw new Error('Failed to fetch client details');
@@ -80,7 +80,7 @@ const CampaignSubs = () => {
       const res = await fetch(`${baseUrl}/api/renew-token`, {
         method: 'POST',
         headers: {
-          'x-clientname': 'BIDDIUS',
+          'x-clientname': 'BIDDIUS_2',
         },
       });
       if (!res.ok) throw new Error('Failed to renew token');
@@ -103,7 +103,7 @@ const CampaignSubs = () => {
         `${baseUrl}/api/subscribers?page=${currentPage}&limit=${subscribersPerPage}`,
         {
           headers: {
-            'x-clientname': 'BIDDIUS',
+            'x-clientname': 'BIDDIUS_2',
           },
         },
       );
@@ -142,7 +142,7 @@ const CampaignSubs = () => {
       const baseUrl = 'https://news-letter-middle-app.vercel.app';
       const res = await fetch(`${baseUrl}/api/export-csv?${params}`, {
         headers: {
-          'x-clientname': 'BIDDIUS',
+          'x-clientname': 'BIDDIUS_2',
         },
       });
       if (!res.ok) throw new Error('Failed to export CSV');
