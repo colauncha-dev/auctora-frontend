@@ -67,7 +67,7 @@ const Overview = () => {
         `https://news-letter-middle-app.vercel.app/api/tracking/visitors/count/range?start=${dateRange.start}&end=${dateRange.end}`,
         {
           method: 'GET',
-          headers: { 'x-clientname': 'BIDDIUS' },
+          headers: { 'x-clientname': 'BIDDIUS_2' },
         }
       );
       if (!response.ok) throw new Error('Failed to fetch visitors count');
@@ -88,7 +88,7 @@ const Overview = () => {
         `https://news-letter-middle-app.vercel.app/api/tracking/visitors/count`,
         {
           method: 'GET',
-          headers: { 'x-clientname': 'BIDDIUS' },
+          headers: { 'x-clientname': 'BIDDIUS_2' },
         }
       );
       if (!response.ok) throw new Error('Failed to fetch visitors count');

@@ -1,14 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect } from 'react';
 import { FaAngleDown, FaAngleRight, FaAngleUp, FaEraser } from 'react-icons/fa';
-// import Slider from "./Slider"; // Ensure Slider is correctly implemented
 import { currencyFormat } from '../utils';
 import PropTypes from 'prop-types';
 
 const MAX = 500000;
-const MIN = 10;
+const MIN = 0;
 
 // PriceRange component
-const PriceRange = ({ label, func }) => {
+const PriceRange = ({ label, func, clear }) => {
   const [open, setOpen] = useState(false);
   const [values, setValues] = useState([MIN, MAX]);
 
@@ -16,6 +15,14 @@ const PriceRange = ({ label, func }) => {
   const toggle = () => {
     setOpen((prev) => !prev);
   };
+
+  // Clears the values when the clear prop is true
+  useEffect(() => {
+    if (clear) {
+      setValues([MIN, MAX]);
+      func && func([]);
+    }
+  }, [clear, func]);
 
   return (
     <div
@@ -25,20 +32,26 @@ const PriceRange = ({ label, func }) => {
       <div className="flex justify-between items-center mb-2">
         <h3 className="font-bold text-[#9f3248]">{label}</h3>
         <div
-          className="cursor-pointer"
+          className="cursor-pointer relative group"
           onClick={() => {
             setValues([MIN, MAX]);
             func && func([]);
           }}
         >
           <FaEraser size={14} color="#9f3248" />
+          <span className="absolute left-0 bottom-full mb-1 hidden w-max bg-gray-700 text-white text-xs rounded py-1 px-2 group-hover:block">
+            Clear Filter
+          </span>
         </div>
-        <div className="cursor-pointer" onClick={toggle}>
+        <div className="cursor-pointer relative group" onClick={toggle}>
           {open ? (
             <FaAngleUp size={16} color="#9f3248" />
           ) : (
             <FaAngleDown size={16} color="#9f3248" />
           )}
+          <span className="absolute left-0 bottom-full mb-1 hidden w-max bg-gray-700 text-white text-xs rounded py-1 px-2 group-hover:block">
+            Select Range
+          </span>
         </div>
       </div>
 
@@ -78,7 +91,8 @@ const PriceRange = ({ label, func }) => {
             <input
               type="range"
               min={MIN}
-              max={MAX}
+              max={values[1]}
+              step={50}
               value={values[0]}
               onChange={(e) => {
                 setValues([Number(e.target.value), values[1]]);
@@ -90,8 +104,9 @@ const PriceRange = ({ label, func }) => {
             />
             <input
               type="range"
-              min={MIN}
+              min={values[0]}
               max={MAX}
+              step={50}
               value={values[1]}
               onChange={(e) => {
                 setValues([values[0], Number(e.target.value)]);
@@ -111,6 +126,7 @@ const PriceRange = ({ label, func }) => {
 PriceRange.propTypes = {
   label: PropTypes.string,
   func: PropTypes.func,
+  clear: PropTypes.bool,
 };
 PriceRange.defaultProps = {
   label: 'Price',
